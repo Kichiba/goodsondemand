@@ -4,7 +4,6 @@ import ProductCard from '../components/ProductCard';
 import CategoryFilter from '../components/CategoryFilter';
 import SkeletonGrid from '../components/SkeletonGrid';
 import { getProducts } from '../services/firebase';
-import { PRODUCT_TAGS } from '@shared/constants';
 import type { Product } from '@shared/types';
 
 type SortOption = 'newest' | 'price-low' | 'price-high' | 'name';
@@ -120,7 +119,12 @@ export default function ProductsPage() {
 
       {/* Category Filter + Sort */}
       <div className="filter-sort-row">
-        <CategoryFilter selected={selectedCategory} onSelect={handleCategoryChange} />
+        <CategoryFilter
+          selected={selectedCategory}
+          onSelect={handleCategoryChange}
+          selectedTag={selectedTag}
+          onSelectTag={handleTagChange}
+        />
         <select
           className="sort-select"
           value={sortBy}
@@ -131,25 +135,6 @@ export default function ProductsPage() {
           <option value="price-high">Price: High to Low</option>
           <option value="name">Name: A-Z</option>
         </select>
-      </div>
-
-      {/* Tag Filter */}
-      <div className="category-filter tag-filter">
-        <button
-          className={`category-btn ${selectedTag === 'all' ? 'active' : ''}`}
-          onClick={() => handleTagChange('all')}
-        >
-          All Tags
-        </button>
-        {PRODUCT_TAGS.map((tag) => (
-          <button
-            key={tag.id}
-            className={`category-btn ${selectedTag === tag.id ? 'active' : ''}`}
-            onClick={() => handleTagChange(tag.id)}
-          >
-            {tag.name}
-          </button>
-        ))}
       </div>
 
       {loading && <SkeletonGrid />}

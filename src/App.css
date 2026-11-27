@@ -2922,8 +2922,19 @@ body {
 /* ============================
    Product Tags
    ============================ */
-.tag-filter {
-  margin-bottom: 1rem;
+.category-btn.tag-btn {
+  background: #fffbeb;
+  border-color: #fcd34d;
+  color: #b45309;
+}
+.category-btn.tag-btn:hover {
+  border-color: #f59e0b;
+  color: #b45309;
+}
+.category-btn.tag-btn.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #fff;
 }
 .product-tags {
   display: flex;
