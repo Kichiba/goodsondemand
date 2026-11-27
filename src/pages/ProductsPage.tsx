@@ -4,6 +4,7 @@ import ProductCard from '../components/ProductCard';
 import CategoryFilter from '../components/CategoryFilter';
 import SkeletonGrid from '../components/SkeletonGrid';
 import { getProducts } from '../services/firebase';
+import { PRODUCT_TAGS } from '@shared/constants';
 import type { Product } from '@shared/types';
 
 type SortOption = 'newest' | 'price-low' | 'price-high' | 'name';
@@ -18,6 +19,7 @@ export default function ProductsPage() {
 
   const categoryParam = searchParams.get('category') as string | null;
   const selectedCategory = categoryParam || 'all';
+  const selectedTag = searchParams.get('tag') || 'all';
 
   useEffect(() => {
     async function fetchProducts() {
@@ -45,6 +47,11 @@ export default function ProductsPage() {
       ? products.filter((p) => p.salePrice || p.promoLabel)
       : products.filter((p) => p.category === selectedCategory);
 
+  // Filter by tag (combines with the category filter)
+  if (selectedTag !== 'all') {
+    filteredProducts = filteredProducts.filter((p) => p.tags?.includes(selectedTag));
+  }
+
   // Filter by search
   if (searchQuery.trim()) {
     const query = searchQuery.toLowerCase();
@@ -70,13 +77,19 @@ export default function ProductsPage() {
     }
   });
 
-  const handleCategoryChange = (category: string) => {
-    if (category === 'all') {
-      setSearchParams({});
+  // Update one filter while keeping the other.
+  const updateFilter = (key: 'category' | 'tag', value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value === 'all') {
+      next.delete(key);
     } else {
-      setSearchParams({ category });
+      next.set(key, value);
     }
+    setSearchParams(next);
   };
+
+  const handleCategoryChange = (category: string) => updateFilter('category', category);
+  const handleTagChange = (tag: string) => updateFilter('tag', tag);
 
   return (
     <div className="products-page">
@@ -118,6 +131,25 @@ export default function ProductsPage() {
           <option value="price-high">Price: High to Low</option>
           <option value="name">Name: A-Z</option>
         </select>
+      </div>
+
+      {/* Tag Filter */}
+      <div className="category-filter tag-filter">
+        <button
+          className={`category-btn ${selectedTag === 'all' ? 'active' : ''}`}
+          onClick={() => handleTagChange('all')}
+        >
+          All Tags
+        </button>
+        {PRODUCT_TAGS.map((tag) => (
+          <button
+            key={tag.id}
+            className={`category-btn ${selectedTag === tag.id ? 'active' : ''}`}
+            onClick={() => handleTagChange(tag.id)}
+          >
+            {tag.name}
+          </button>
+        ))}
       </div>
 
       {loading && <SkeletonGrid />}

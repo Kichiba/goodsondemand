@@ -22,6 +22,14 @@ export const CATEGORIES: { id: ProductCategory; name: string; icon: string }[] =
   { id: 'other', name: 'Other', icon: 'box' },
 ];
 
+// Product tags. Unlike categories, a product can have several tags.
+// To add or rename a tag (e.g. next month's pasabuy), edit this list in both
+// copies of this file (storefront/shared and inventory-app/src/shared).
+export const PRODUCT_TAGS: { id: string; name: string }[] = [
+  { id: 'nov-2026-bkk-pasabuy', name: 'Nov 2026 BKK Pasabuy' },
+  { id: 'second-hand', name: 'Second Hand' },
+];
+
 // Order status display labels and colors
 export const ORDER_STATUS_CONFIG = {
   pending: { label: 'Pending', color: '#f59e0b' },

@@ -6,7 +6,7 @@ import {
   deleteProduct,
 } from '../../services/adminFirebase';
 import { uploadImageFile } from '../../services/cloudinaryUpload';
-import { CATEGORIES, formatPrice, calculateAgeing } from '@shared/constants';
+import { CATEGORIES, PRODUCT_TAGS, formatPrice, calculateAgeing } from '@shared/constants';
 import type { Product, ProductCategory } from '@shared/types';
 
 interface FormState {
@@ -18,6 +18,7 @@ interface FormState {
   promoLabel: string;
   stock: string;
   category: ProductCategory;
+  tags: string[];
   datePurchased: string;
   country: string;
   images: string[];
@@ -34,6 +35,7 @@ const EMPTY_FORM: FormState = {
   promoLabel: '',
   stock: '',
   category: 'other',
+  tags: [],
   datePurchased: '',
   country: '',
   images: [],
@@ -74,6 +76,7 @@ export default function AdminProductsPage() {
       promoLabel: p.promoLabel || '',
       stock: String(p.stock ?? ''),
       category: p.category,
+      tags: p.tags || [],
       datePurchased: p.datePurchased || '',
       country: p.country || '',
       images: p.images || [],
@@ -152,6 +155,7 @@ export default function AdminProductsPage() {
         promoLabel: form.promoLabel.trim() || null,
         stock: Number(form.stock) || 0,
         category: form.category,
+        tags: form.tags,
         datePurchased: form.datePurchased.trim() || null,
         country: form.country.trim() || null,
         images: form.images,
@@ -374,6 +378,30 @@ export default function AdminProductsPage() {
                   {cat.name}
                 </button>
               ))}
+            </div>
+
+            <label className="admin-field-label">Tags (pick any)</label>
+            <div className="admin-tag-grid">
+              {PRODUCT_TAGS.map((tag) => {
+                const active = form.tags.includes(tag.id);
+                return (
+                  <button
+                    type="button"
+                    key={tag.id}
+                    className={`admin-category-btn ${active ? 'active' : ''}`}
+                    onClick={() =>
+                      setForm({
+                        ...form,
+                        tags: active
+                          ? form.tags.filter((t) => t !== tag.id)
+                          : [...form.tags, tag.id],
+                      })
+                    }
+                  >
+                    {tag.name}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="admin-form-row">

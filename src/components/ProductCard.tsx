@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useToast } from './Toast';
-import { formatPrice } from '@shared/constants';
+import { formatPrice, PRODUCT_TAGS } from '@shared/constants';
 import type { Product } from '@shared/types';
 
 interface ProductCardProps {
@@ -121,6 +121,15 @@ export default function ProductCard({ product }: ProductCardProps) {
         <Link to={`/product/${product.id}`} className="product-name-link">
           <h3 className="product-name">{product.name}</h3>
         </Link>
+        {product.tags && product.tags.length > 0 && (
+          <div className="product-tags">
+            {product.tags.map((id) => (
+              <span key={id} className="product-tag">
+                {PRODUCT_TAGS.find((t) => t.id === id)?.name || id}
+              </span>
+            ))}
+          </div>
+        )}
         <p className="product-description">{product.description}</p>
         <div className="product-stock-info">
           {isOutOfStock ? (

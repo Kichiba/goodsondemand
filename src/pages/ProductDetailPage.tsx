@@ -4,7 +4,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../components/Toast';
-import { formatPrice, CATEGORIES } from '@shared/constants';
+import { formatPrice, CATEGORIES, PRODUCT_TAGS } from '@shared/constants';
 import type { Product } from '@shared/types';
 
 export default function ProductDetailPage() {
@@ -150,6 +150,15 @@ export default function ProductDetailPage() {
         <div className="product-detail-info">
           <span className="detail-category">{categoryName}</span>
           <h1 className="detail-name">{product.name}</h1>
+          {product.tags && product.tags.length > 0 && (
+            <div className="product-tags">
+              {product.tags.map((id) => (
+                <span key={id} className="product-tag">
+                  {PRODUCT_TAGS.find((t) => t.id === id)?.name || id}
+                </span>
+              ))}
+            </div>
+          )}
 
           {product.salePrice ? (
             <div className="detail-price-group">

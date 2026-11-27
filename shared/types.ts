@@ -35,6 +35,7 @@ export interface Product {
     numberOfMonths: number;
   } | null;
   category: ProductCategory;
+  tags?: string[] | null;    // Tag ids from PRODUCT_TAGS (e.g. 'second-hand'); a product can have several
   images: string[];
   imageLabels?: string[];    // Caption for each image, aligned by index with `images`
   datePurchased?: string | null;    // ISO date (YYYY-MM-DD) when the product was bought

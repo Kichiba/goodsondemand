@@ -2918,3 +2918,31 @@ body {
   font-weight: 500;
   font-size: 0.85rem;
 }
+
+/* ============================
+   Product Tags
+   ============================ */
+.tag-filter {
+  margin-bottom: 1rem;
+}
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+}
+.product-tag {
+  background: #fef3c7;
+  color: #b45309;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 100px;
+}
+
+/* Admin form: tag picker */
+.admin-tag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
